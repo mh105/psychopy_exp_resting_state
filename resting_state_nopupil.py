@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 This experiment was created using PsychoPy3 Experiment Builder (v2024.2.2a1),
-    on Thu Jul 17 21:12:41 2025
+    on Wed Aug 20 20:39:16 2025
 If you publish work using this script the most relevant publication is:
 
     Peirce J, Gray JR, Simpson S, MacAskill M, Höchenberger R, Sogo H, Kastman E, Lindeløv JK. (2019) 
@@ -18,7 +18,7 @@ from psychopy import plugins
 plugins.activatePlugins()
 prefs.hardware['audioLib'] = 'ptb'
 prefs.hardware['audioLatencyMode'] = '4'
-from psychopy import sound, gui, visual, core, data, event, logging, clock, colors, layout, hardware, iohub
+from psychopy import sound, gui, visual, core, data, event, logging, clock, colors, layout, hardware
 from psychopy.tools import environmenttools
 from psychopy.constants import (NOT_STARTED, STARTED, PLAYING, PAUSED,
                                 STOPPED, FINISHED, PRESSED, RELEASED, FOREVER, priority)
@@ -123,7 +123,7 @@ deviceManager = hardware.DeviceManager()
 _thisDir = os.path.dirname(os.path.abspath(__file__))
 # store info about the experiment session
 psychopyVersion = '2024.2.2a1'
-expName = 'resting_state'  # from the Builder filename that created this script
+expName = 'resting_state_nopupil'  # from the Builder filename that created this script
 # information about this experiment
 expInfo = {
     'participant': f"{randint(0, 999999):06.0f}",
@@ -209,7 +209,7 @@ def setupData(expInfo, dataDir=None):
     thisExp = data.ExperimentHandler(
         name=expName, version='',
         extraInfo=expInfo, runtimeInfo=None,
-        originPath='/Users/alexhe/Library/CloudStorage/Dropbox/Active_projects/PsychoPy/exp_resting_state/resting_state.py',
+        originPath='/Users/alexhe/Library/CloudStorage/Dropbox/Active_projects/PsychoPy/exp_resting_state_nopupil/resting_state_nopupil.py',
         savePickle=True, saveWideText=True,
         dataFileName=dataDir + os.sep + filename, sortColumns='time'
     )
@@ -323,28 +323,6 @@ def setupDevices(expInfo, thisExp, win):
     # --- Setup input devices ---
     ioConfig = {}
     
-    # Setup eyetracking
-    ioConfig['eyetracker.eyelink.EyeTracker'] = {
-        'name': 'tracker',
-        'model_name': 'EYELINK 1000 DESKTOP',
-        'simulation_mode': False,
-        'network_settings': '100.1.1.1',
-        'default_native_data_file_name': 'EXPFILE',
-        'runtime_settings': {
-            'sampling_rate': 1000.0,
-            'track_eyes': 'LEFT_EYE',
-            'sample_filtering': {
-                'FILTER_FILE': 'FILTER_LEVEL_OFF',
-                'FILTER_ONLINE': 'FILTER_LEVEL_OFF',
-            },
-            'vog_settings': {
-                'pupil_measure_types': 'PUPIL_DIAMETER',
-                'tracking_mode': 'PUPIL_CR_TRACKING',
-                'pupil_center_algorithm': 'ELLIPSE_FIT',
-            }
-        }
-    }
-    
     # Setup iohub keyboard
     ioConfig['Keyboard'] = dict(use_keymap='psychopy')
     
@@ -356,43 +334,12 @@ def setupDevices(expInfo, thisExp, win):
     
     # store ioServer object in the device manager
     deviceManager.ioServer = ioServer
-    deviceManager.devices['eyetracker'] = ioServer.getDevice('tracker')
     
     # create a default keyboard (e.g. to check for escape)
     if deviceManager.getDevice('defaultKeyboard') is None:
         deviceManager.addDevice(
             deviceClass='keyboard', deviceName='defaultKeyboard', backend='iohub'
         )
-    if deviceManager.getDevice('key_welcome') is None:
-        # initialise key_welcome
-        key_welcome = deviceManager.addDevice(
-            deviceClass='keyboard',
-            deviceName='key_welcome',
-        )
-    # create speaker 'read_welcome'
-    deviceManager.addDevice(
-        deviceName='read_welcome',
-        deviceClass='psychopy.hardware.speaker.SpeakerDevice',
-        index=-1
-    )
-    if deviceManager.getDevice('key_et') is None:
-        # initialise key_et
-        key_et = deviceManager.addDevice(
-            deviceClass='keyboard',
-            deviceName='key_et',
-        )
-    # create speaker 'read_et'
-    deviceManager.addDevice(
-        deviceName='read_et',
-        deviceClass='psychopy.hardware.speaker.SpeakerDevice',
-        index=-1
-    )
-    # create speaker 'read_start'
-    deviceManager.addDevice(
-        deviceName='read_start',
-        deviceClass='psychopy.hardware.speaker.SpeakerDevice',
-        index=-1
-    )
     if deviceManager.getDevice('key_instruct') is None:
         # initialise key_instruct
         key_instruct = deviceManager.addDevice(
@@ -530,67 +477,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # Start Code - component code to be run after the window creation
     
-    # --- Initialize components for Routine "_welcome" ---
-    text_welcome = visual.TextStim(win=win, name='text_welcome',
-        text='Welcome! This task will take approximately 7 minutes.\n\nBefore we explain the task, we need to first calibrate the eyetracking camera. Please sit in a comfortable position with your head on the chin rest. Once we begin, it is important that you stay in the same position throughout this task.\n\nPlease take a moment to adjust the chair height, chin rest, and sitting posture. Make sure that you feel comfortable and can stay still for a while.\n\n\nWhen you are ready, press any of the white keys to begin',
-        font='Arial',
-        units='norm', pos=(0, 0), draggable=False, height=0.1, wrapWidth=1.8, ori=0.0, 
-        color='white', colorSpace='rgb', opacity=None, 
-        languageStyle='LTR',
-        depth=0.0);
-    key_welcome = keyboard.Keyboard(deviceName='key_welcome')
-    read_welcome = sound.Sound(
-        'A', 
-        secs=-1, 
-        stereo=True, 
-        hamming=True, 
-        speaker='read_welcome',    name='read_welcome'
-    )
-    read_welcome.setVolume(1.0)
-    
-    # --- Initialize components for Routine "_et_instruct" ---
-    text_et = visual.TextStim(win=win, name='text_et',
-        text='During the calibration, you will see a target circle moving around the screen. Please try to track it with your eyes.\n\nMake sure to keep looking at the circle when it stops, and follow it when it moves. It is important that you keep your head on the chin rest once this part begins.\n\n\nPress any of the white keys when you are ready, and our team will start the calibration for you',
-        font='Arial',
-        units='norm', pos=(0, 0), draggable=False, height=0.1, wrapWidth=1.8, ori=0.0, 
-        color='white', colorSpace='rgb', opacity=None, 
-        languageStyle='LTR',
-        depth=0.0);
-    key_et = keyboard.Keyboard(deviceName='key_et')
-    read_et = sound.Sound(
-        'A', 
-        secs=-1, 
-        stereo=True, 
-        hamming=True, 
-        speaker='read_et',    name='read_et'
-    )
-    read_et.setVolume(1.0)
-    
-    # --- Initialize components for Routine "_et_mask" ---
-    text_mask = visual.TextStim(win=win, name='text_mask',
-        text=None,
-        font='Arial',
-        pos=(0, 0), draggable=False, height=0.05, wrapWidth=None, ori=0.0, 
-        color='white', colorSpace='rgb', opacity=None, 
-        languageStyle='LTR',
-        depth=0.0);
-    
     # --- Initialize components for Routine "__start__" ---
-    text_start = visual.TextStim(win=win, name='text_start',
-        text='We are now ready to begin...',
-        font='Arial',
-        units='norm', pos=(0, 0), draggable=False, height=0.1, wrapWidth=1.8, ori=0.0, 
-        color='white', colorSpace='rgb', opacity=None, 
-        languageStyle='LTR',
-        depth=0.0);
-    read_start = sound.Sound(
-        'A', 
-        secs=1.8, 
-        stereo=True, 
-        hamming=True, 
-        speaker='read_start',    name='read_start'
-    )
-    read_start.setVolume(1.0)
     # Run 'Begin Experiment' code from trigger_table
     ##TASK ID TRIGGER VALUES##
     # special code 100 (task start, task ID should follow immediately)
@@ -617,10 +504,6 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     core.wait(0.5)  # wait 500ms between two consecutive triggers
     dev.activate_line(bitmask=task_ID_code)  # special code for task ID
     
-    etRecord = hardware.eyetracker.EyetrackerControl(
-        tracker=eyetracker,
-        actionType='Start Only'
-    )
     
     # --- Initialize components for Routine "instruct_ec" ---
     text_instruct = visual.TextStim(win=win, name='text_instruct',
@@ -736,465 +619,15 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         format='%Y-%m-%d %Hh%M.%S.%f %z', fractionalSecondDigits=6
     )
     
-    # --- Prepare to start Routine "_welcome" ---
-    # create an object to store info about Routine _welcome
-    _welcome = data.Routine(
-        name='_welcome',
-        components=[text_welcome, key_welcome, read_welcome],
-    )
-    _welcome.status = NOT_STARTED
-    continueRoutine = True
-    # update component parameters for each repeat
-    # create starting attributes for key_welcome
-    key_welcome.keys = []
-    key_welcome.rt = []
-    _key_welcome_allKeys = []
-    read_welcome.setSound('resource/welcome.wav', hamming=True)
-    read_welcome.setVolume(1.0, log=False)
-    read_welcome.seek(0)
-    # store start times for _welcome
-    _welcome.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-    _welcome.tStart = globalClock.getTime(format='float')
-    _welcome.status = STARTED
-    _welcome.maxDuration = None
-    # keep track of which components have finished
-    _welcomeComponents = _welcome.components
-    for thisComponent in _welcome.components:
-        thisComponent.tStart = None
-        thisComponent.tStop = None
-        thisComponent.tStartRefresh = None
-        thisComponent.tStopRefresh = None
-        if hasattr(thisComponent, 'status'):
-            thisComponent.status = NOT_STARTED
-    # reset timers
-    t = 0
-    _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-    frameN = -1
-    
-    # --- Run Routine "_welcome" ---
-    _welcome.forceEnded = routineForceEnded = not continueRoutine
-    while continueRoutine:
-        # get current time
-        t = routineTimer.getTime()
-        tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-        tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-        frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-        # update/draw components on each frame
-        
-        # *text_welcome* updates
-        
-        # if text_welcome is starting this frame...
-        if text_welcome.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-            # keep track of start time/frame for later
-            text_welcome.frameNStart = frameN  # exact frame index
-            text_welcome.tStart = t  # local t and not account for scr refresh
-            text_welcome.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(text_welcome, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            text_welcome.status = STARTED
-            text_welcome.setAutoDraw(True)
-        
-        # if text_welcome is active this frame...
-        if text_welcome.status == STARTED:
-            # update params
-            pass
-        
-        # *key_welcome* updates
-        waitOnFlip = False
-        
-        # if key_welcome is starting this frame...
-        if key_welcome.status == NOT_STARTED and tThisFlip >= 0.2-frameTolerance:
-            # keep track of start time/frame for later
-            key_welcome.frameNStart = frameN  # exact frame index
-            key_welcome.tStart = t  # local t and not account for scr refresh
-            key_welcome.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(key_welcome, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            key_welcome.status = STARTED
-            # keyboard checking is just starting
-            waitOnFlip = True
-            win.callOnFlip(key_welcome.clock.reset)  # t=0 on next screen flip
-            win.callOnFlip(key_welcome.clearEvents, eventType='keyboard')  # clear events on next screen flip
-        if key_welcome.status == STARTED and not waitOnFlip:
-            theseKeys = key_welcome.getKeys(keyList=['3', '4', '5', '6'], ignoreKeys=["escape"], waitRelease=True)
-            _key_welcome_allKeys.extend(theseKeys)
-            if len(_key_welcome_allKeys):
-                key_welcome.keys = _key_welcome_allKeys[-1].name  # just the last key pressed
-                key_welcome.rt = _key_welcome_allKeys[-1].rt
-                key_welcome.duration = _key_welcome_allKeys[-1].duration
-                # a response ends the routine
-                continueRoutine = False
-        
-        # *read_welcome* updates
-        
-        # if read_welcome is starting this frame...
-        if read_welcome.status == NOT_STARTED and tThisFlip >= 0.8-frameTolerance:
-            # keep track of start time/frame for later
-            read_welcome.frameNStart = frameN  # exact frame index
-            read_welcome.tStart = t  # local t and not account for scr refresh
-            read_welcome.tStartRefresh = tThisFlipGlobal  # on global time
-            # update status
-            read_welcome.status = STARTED
-            read_welcome.play(when=win)  # sync with win flip
-        
-        # if read_welcome is stopping this frame...
-        if read_welcome.status == STARTED:
-            if bool(False) or read_welcome.isFinished:
-                # keep track of stop time/frame for later
-                read_welcome.tStop = t  # not accounting for scr refresh
-                read_welcome.tStopRefresh = tThisFlipGlobal  # on global time
-                read_welcome.frameNStop = frameN  # exact frame index
-                # update status
-                read_welcome.status = FINISHED
-                read_welcome.stop()
-        
-        # check for quit (typically the Esc key)
-        if defaultKeyboard.getKeys(keyList=["escape"]):
-            thisExp.status = FINISHED
-        if thisExp.status == FINISHED or endExpNow:
-            endExperiment(thisExp, win=win)
-            return
-        # pause experiment here if requested
-        if thisExp.status == PAUSED:
-            pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer], 
-                playbackComponents=[read_welcome]
-            )
-            # skip the frame we paused on
-            continue
-        
-        # check if all components have finished
-        if not continueRoutine:  # a component has requested a forced-end of Routine
-            _welcome.forceEnded = routineForceEnded = True
-            break
-        continueRoutine = False  # will revert to True if at least one component still running
-        for thisComponent in _welcome.components:
-            if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                continueRoutine = True
-                break  # at least one component has not yet finished
-        
-        # refresh the screen
-        if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-            win.flip()
-    
-    # --- Ending Routine "_welcome" ---
-    for thisComponent in _welcome.components:
-        if hasattr(thisComponent, "setAutoDraw"):
-            thisComponent.setAutoDraw(False)
-    # store stop times for _welcome
-    _welcome.tStop = globalClock.getTime(format='float')
-    _welcome.tStopRefresh = tThisFlipGlobal
-    read_welcome.pause()  # ensure sound has stopped at end of Routine
-    thisExp.nextEntry()
-    # the Routine "_welcome" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset()
-    
-    # --- Prepare to start Routine "_et_instruct" ---
-    # create an object to store info about Routine _et_instruct
-    _et_instruct = data.Routine(
-        name='_et_instruct',
-        components=[text_et, key_et, read_et],
-    )
-    _et_instruct.status = NOT_STARTED
-    continueRoutine = True
-    # update component parameters for each repeat
-    # create starting attributes for key_et
-    key_et.keys = []
-    key_et.rt = []
-    _key_et_allKeys = []
-    read_et.setSound('resource/eyetrack_calibrate_instruct.wav', hamming=True)
-    read_et.setVolume(1.0, log=False)
-    read_et.seek(0)
-    # store start times for _et_instruct
-    _et_instruct.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-    _et_instruct.tStart = globalClock.getTime(format='float')
-    _et_instruct.status = STARTED
-    _et_instruct.maxDuration = None
-    # keep track of which components have finished
-    _et_instructComponents = _et_instruct.components
-    for thisComponent in _et_instruct.components:
-        thisComponent.tStart = None
-        thisComponent.tStop = None
-        thisComponent.tStartRefresh = None
-        thisComponent.tStopRefresh = None
-        if hasattr(thisComponent, 'status'):
-            thisComponent.status = NOT_STARTED
-    # reset timers
-    t = 0
-    _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-    frameN = -1
-    
-    # --- Run Routine "_et_instruct" ---
-    _et_instruct.forceEnded = routineForceEnded = not continueRoutine
-    while continueRoutine:
-        # get current time
-        t = routineTimer.getTime()
-        tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-        tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-        frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-        # update/draw components on each frame
-        
-        # *text_et* updates
-        
-        # if text_et is starting this frame...
-        if text_et.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-            # keep track of start time/frame for later
-            text_et.frameNStart = frameN  # exact frame index
-            text_et.tStart = t  # local t and not account for scr refresh
-            text_et.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(text_et, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            text_et.status = STARTED
-            text_et.setAutoDraw(True)
-        
-        # if text_et is active this frame...
-        if text_et.status == STARTED:
-            # update params
-            pass
-        
-        # *key_et* updates
-        waitOnFlip = False
-        
-        # if key_et is starting this frame...
-        if key_et.status == NOT_STARTED and tThisFlip >= 0.2-frameTolerance:
-            # keep track of start time/frame for later
-            key_et.frameNStart = frameN  # exact frame index
-            key_et.tStart = t  # local t and not account for scr refresh
-            key_et.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(key_et, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            key_et.status = STARTED
-            # keyboard checking is just starting
-            waitOnFlip = True
-            win.callOnFlip(key_et.clock.reset)  # t=0 on next screen flip
-            win.callOnFlip(key_et.clearEvents, eventType='keyboard')  # clear events on next screen flip
-        if key_et.status == STARTED and not waitOnFlip:
-            theseKeys = key_et.getKeys(keyList=['3', '4', '5', '6'], ignoreKeys=["escape"], waitRelease=True)
-            _key_et_allKeys.extend(theseKeys)
-            if len(_key_et_allKeys):
-                key_et.keys = _key_et_allKeys[-1].name  # just the last key pressed
-                key_et.rt = _key_et_allKeys[-1].rt
-                key_et.duration = _key_et_allKeys[-1].duration
-                # a response ends the routine
-                continueRoutine = False
-        
-        # *read_et* updates
-        
-        # if read_et is starting this frame...
-        if read_et.status == NOT_STARTED and tThisFlip >= 0.8-frameTolerance:
-            # keep track of start time/frame for later
-            read_et.frameNStart = frameN  # exact frame index
-            read_et.tStart = t  # local t and not account for scr refresh
-            read_et.tStartRefresh = tThisFlipGlobal  # on global time
-            # update status
-            read_et.status = STARTED
-            read_et.play(when=win)  # sync with win flip
-        
-        # if read_et is stopping this frame...
-        if read_et.status == STARTED:
-            if bool(False) or read_et.isFinished:
-                # keep track of stop time/frame for later
-                read_et.tStop = t  # not accounting for scr refresh
-                read_et.tStopRefresh = tThisFlipGlobal  # on global time
-                read_et.frameNStop = frameN  # exact frame index
-                # update status
-                read_et.status = FINISHED
-                read_et.stop()
-        
-        # check for quit (typically the Esc key)
-        if defaultKeyboard.getKeys(keyList=["escape"]):
-            thisExp.status = FINISHED
-        if thisExp.status == FINISHED or endExpNow:
-            endExperiment(thisExp, win=win)
-            return
-        # pause experiment here if requested
-        if thisExp.status == PAUSED:
-            pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer], 
-                playbackComponents=[read_et]
-            )
-            # skip the frame we paused on
-            continue
-        
-        # check if all components have finished
-        if not continueRoutine:  # a component has requested a forced-end of Routine
-            _et_instruct.forceEnded = routineForceEnded = True
-            break
-        continueRoutine = False  # will revert to True if at least one component still running
-        for thisComponent in _et_instruct.components:
-            if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                continueRoutine = True
-                break  # at least one component has not yet finished
-        
-        # refresh the screen
-        if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-            win.flip()
-    
-    # --- Ending Routine "_et_instruct" ---
-    for thisComponent in _et_instruct.components:
-        if hasattr(thisComponent, "setAutoDraw"):
-            thisComponent.setAutoDraw(False)
-    # store stop times for _et_instruct
-    _et_instruct.tStop = globalClock.getTime(format='float')
-    _et_instruct.tStopRefresh = tThisFlipGlobal
-    read_et.pause()  # ensure sound has stopped at end of Routine
-    thisExp.nextEntry()
-    # the Routine "_et_instruct" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset()
-    
-    # --- Prepare to start Routine "_et_mask" ---
-    # create an object to store info about Routine _et_mask
-    _et_mask = data.Routine(
-        name='_et_mask',
-        components=[text_mask],
-    )
-    _et_mask.status = NOT_STARTED
-    continueRoutine = True
-    # update component parameters for each repeat
-    # store start times for _et_mask
-    _et_mask.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
-    _et_mask.tStart = globalClock.getTime(format='float')
-    _et_mask.status = STARTED
-    _et_mask.maxDuration = None
-    # keep track of which components have finished
-    _et_maskComponents = _et_mask.components
-    for thisComponent in _et_mask.components:
-        thisComponent.tStart = None
-        thisComponent.tStop = None
-        thisComponent.tStartRefresh = None
-        thisComponent.tStopRefresh = None
-        if hasattr(thisComponent, 'status'):
-            thisComponent.status = NOT_STARTED
-    # reset timers
-    t = 0
-    _timeToFirstFrame = win.getFutureFlipTime(clock="now")
-    frameN = -1
-    
-    # --- Run Routine "_et_mask" ---
-    _et_mask.forceEnded = routineForceEnded = not continueRoutine
-    while continueRoutine and routineTimer.getTime() < 0.05:
-        # get current time
-        t = routineTimer.getTime()
-        tThisFlip = win.getFutureFlipTime(clock=routineTimer)
-        tThisFlipGlobal = win.getFutureFlipTime(clock=None)
-        frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
-        # update/draw components on each frame
-        
-        # *text_mask* updates
-        
-        # if text_mask is starting this frame...
-        if text_mask.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-            # keep track of start time/frame for later
-            text_mask.frameNStart = frameN  # exact frame index
-            text_mask.tStart = t  # local t and not account for scr refresh
-            text_mask.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(text_mask, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            text_mask.status = STARTED
-            text_mask.setAutoDraw(True)
-        
-        # if text_mask is active this frame...
-        if text_mask.status == STARTED:
-            # update params
-            pass
-        
-        # if text_mask is stopping this frame...
-        if text_mask.status == STARTED:
-            # is it time to stop? (based on global clock, using actual start)
-            if tThisFlipGlobal > text_mask.tStartRefresh + 0.05-frameTolerance:
-                # keep track of stop time/frame for later
-                text_mask.tStop = t  # not accounting for scr refresh
-                text_mask.tStopRefresh = tThisFlipGlobal  # on global time
-                text_mask.frameNStop = frameN  # exact frame index
-                # update status
-                text_mask.status = FINISHED
-                text_mask.setAutoDraw(False)
-        
-        # check for quit (typically the Esc key)
-        if defaultKeyboard.getKeys(keyList=["escape"]):
-            thisExp.status = FINISHED
-        if thisExp.status == FINISHED or endExpNow:
-            endExperiment(thisExp, win=win)
-            return
-        # pause experiment here if requested
-        if thisExp.status == PAUSED:
-            pauseExperiment(
-                thisExp=thisExp, 
-                win=win, 
-                timers=[routineTimer], 
-                playbackComponents=[]
-            )
-            # skip the frame we paused on
-            continue
-        
-        # check if all components have finished
-        if not continueRoutine:  # a component has requested a forced-end of Routine
-            _et_mask.forceEnded = routineForceEnded = True
-            break
-        continueRoutine = False  # will revert to True if at least one component still running
-        for thisComponent in _et_mask.components:
-            if hasattr(thisComponent, "status") and thisComponent.status != FINISHED:
-                continueRoutine = True
-                break  # at least one component has not yet finished
-        
-        # refresh the screen
-        if continueRoutine:  # don't flip if this routine is over or we'll get a blank screen
-            win.flip()
-    
-    # --- Ending Routine "_et_mask" ---
-    for thisComponent in _et_mask.components:
-        if hasattr(thisComponent, "setAutoDraw"):
-            thisComponent.setAutoDraw(False)
-    # store stop times for _et_mask
-    _et_mask.tStop = globalClock.getTime(format='float')
-    _et_mask.tStopRefresh = tThisFlipGlobal
-    # using non-slip timing so subtract the expected duration of this Routine (unless ended on request)
-    if _et_mask.maxDurationReached:
-        routineTimer.addTime(-_et_mask.maxDuration)
-    elif _et_mask.forceEnded:
-        routineTimer.reset()
-    else:
-        routineTimer.addTime(-0.050000)
-    thisExp.nextEntry()
-    # define target for _et_cal
-    _et_calTarget = visual.TargetStim(win, 
-        name='_et_calTarget',
-        radius=0.015, fillColor='white', borderColor='green', lineWidth=2.0,
-        innerRadius=0.005, innerFillColor='black', innerBorderColor='black', innerLineWidth=2.0,
-        colorSpace='rgb', units=None
-    )
-    # define parameters for _et_cal
-    _et_cal = hardware.eyetracker.EyetrackerCalibration(win, 
-        eyetracker, _et_calTarget,
-        units=None, colorSpace='rgb',
-        progressMode='time', targetDur=1.5, expandScale=1.5,
-        targetLayout='NINE_POINTS', randomisePos=True, textColor='white',
-        movementAnimation=True, targetDelay=1.0
-    )
-    # run calibration
-    _et_cal.run()
-    # clear any keypresses from during _et_cal so they don't interfere with the experiment
-    defaultKeyboard.clearEvents()
-    thisExp.nextEntry()
-    # the Routine "_et_cal" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset()
-    
     # --- Prepare to start Routine "__start__" ---
     # create an object to store info about Routine __start__
     __start__ = data.Routine(
         name='__start__',
-        components=[text_start, read_start, etRecord],
+        components=[],
     )
     __start__.status = NOT_STARTED
     continueRoutine = True
     # update component parameters for each repeat
-    read_start.setSound('resource/ready_to_begin.wav', secs=1.8, hamming=True)
-    read_start.setVolume(1.0, log=False)
-    read_start.seek(0)
     # store start times for __start__
     __start__.tStartRefresh = win.getFutureFlipTime(clock=globalClock)
     __start__.tStart = globalClock.getTime(format='float')
@@ -1216,87 +649,13 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     
     # --- Run Routine "__start__" ---
     __start__.forceEnded = routineForceEnded = not continueRoutine
-    while continueRoutine and routineTimer.getTime() < 2.0:
+    while continueRoutine:
         # get current time
         t = routineTimer.getTime()
         tThisFlip = win.getFutureFlipTime(clock=routineTimer)
         tThisFlipGlobal = win.getFutureFlipTime(clock=None)
         frameN = frameN + 1  # number of completed frames (so 0 is the first frame)
         # update/draw components on each frame
-        
-        # *text_start* updates
-        
-        # if text_start is starting this frame...
-        if text_start.status == NOT_STARTED and tThisFlip >= 0.0-frameTolerance:
-            # keep track of start time/frame for later
-            text_start.frameNStart = frameN  # exact frame index
-            text_start.tStart = t  # local t and not account for scr refresh
-            text_start.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(text_start, 'tStartRefresh')  # time at next scr refresh
-            # update status
-            text_start.status = STARTED
-            text_start.setAutoDraw(True)
-        
-        # if text_start is active this frame...
-        if text_start.status == STARTED:
-            # update params
-            pass
-        
-        # if text_start is stopping this frame...
-        if text_start.status == STARTED:
-            # is it time to stop? (based on global clock, using actual start)
-            if tThisFlipGlobal > text_start.tStartRefresh + 2.0-frameTolerance:
-                # keep track of stop time/frame for later
-                text_start.tStop = t  # not accounting for scr refresh
-                text_start.tStopRefresh = tThisFlipGlobal  # on global time
-                text_start.frameNStop = frameN  # exact frame index
-                # update status
-                text_start.status = FINISHED
-                text_start.setAutoDraw(False)
-        
-        # *read_start* updates
-        
-        # if read_start is starting this frame...
-        if read_start.status == NOT_STARTED and t >= 0.2-frameTolerance:
-            # keep track of start time/frame for later
-            read_start.frameNStart = frameN  # exact frame index
-            read_start.tStart = t  # local t and not account for scr refresh
-            read_start.tStartRefresh = tThisFlipGlobal  # on global time
-            # update status
-            read_start.status = STARTED
-            read_start.play()  # start the sound (it finishes automatically)
-        
-        # if read_start is stopping this frame...
-        if read_start.status == STARTED:
-            # is it time to stop? (based on global clock, using actual start)
-            if tThisFlipGlobal > read_start.tStartRefresh + 1.8-frameTolerance or read_start.isFinished:
-                # keep track of stop time/frame for later
-                read_start.tStop = t  # not accounting for scr refresh
-                read_start.tStopRefresh = tThisFlipGlobal  # on global time
-                read_start.frameNStop = frameN  # exact frame index
-                # update status
-                read_start.status = FINISHED
-                read_start.stop()
-        
-        # *etRecord* updates
-        
-        # if etRecord is starting this frame...
-        if etRecord.status == NOT_STARTED and t >= 0.0-frameTolerance:
-            # keep track of start time/frame for later
-            etRecord.frameNStart = frameN  # exact frame index
-            etRecord.tStart = t  # local t and not account for scr refresh
-            etRecord.tStartRefresh = tThisFlipGlobal  # on global time
-            win.timeOnFlip(etRecord, 'tStartRefresh')  # time at next scr refresh
-            # add timestamp to datafile
-            thisExp.addData('etRecord.started', t)
-            # update status
-            etRecord.status = STARTED
-            etRecord.start()
-        if etRecord.status == STARTED:
-            etRecord.tStop = t  # not accounting for scr refresh
-            etRecord.tStopRefresh = tThisFlipGlobal  # on global time
-            etRecord.frameNStop = frameN  # exact frame index
-            etRecord.status = FINISHED
         
         # check for quit (typically the Esc key)
         if defaultKeyboard.getKeys(keyList=["escape"]):
@@ -1310,7 +669,7 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
                 thisExp=thisExp, 
                 win=win, 
                 timers=[routineTimer], 
-                playbackComponents=[read_start]
+                playbackComponents=[]
             )
             # skip the frame we paused on
             continue
@@ -1336,15 +695,9 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
     # store stop times for __start__
     __start__.tStop = globalClock.getTime(format='float')
     __start__.tStopRefresh = tThisFlipGlobal
-    read_start.pause()  # ensure sound has stopped at end of Routine
-    # using non-slip timing so subtract the expected duration of this Routine (unless ended on request)
-    if __start__.maxDurationReached:
-        routineTimer.addTime(-__start__.maxDuration)
-    elif __start__.forceEnded:
-        routineTimer.reset()
-    else:
-        routineTimer.addTime(-2.000000)
     thisExp.nextEntry()
+    # the Routine "__start__" was not non-slip safe, so reset the non-slip timer
+    routineTimer.reset()
     
     # --- Prepare to start Routine "instruct_ec" ---
     # create an object to store info about Routine instruct_ec
@@ -1611,12 +964,10 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Each Frame' code from trigger_ec
         if text_ec.status == STARTED and not stimulus_pulse_started:
             win.callOnFlip(dev.activate_line, bitmask=eyes_closed_start_code)
-            win.callOnFlip(eyetracker.sendMessage, eyes_closed_start_code)
             stimulus_pulse_started = True
         
         if text_ec.status == FINISHED and not stimulus_pulse_started_2:
             dev.activate_line(bitmask=eyes_closed_end_code)
-            eyetracker.sendMessage(eyes_closed_end_code)
             stimulus_pulse_started_2 = True
         
         
@@ -1932,12 +1283,10 @@ def run(expInfo, thisExp, win, globalClock=None, thisSession=None):
         # Run 'Each Frame' code from trigger_eo
         if text_eo.status == STARTED and not stimulus_pulse_started:
             win.callOnFlip(dev.activate_line, bitmask=eyes_open_start_code)
-            win.callOnFlip(eyetracker.sendMessage, eyes_open_start_code)
             stimulus_pulse_started = True
         
         if text_eo.status == FINISHED and not stimulus_pulse_started_2:
             dev.activate_line(bitmask=eyes_open_end_code)
-            eyetracker.sendMessage(eyes_open_end_code)
             stimulus_pulse_started_2 = True
         
         
